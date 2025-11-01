@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: savings-tracker
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+    disk:
+      name: savings-data
+      mountPath: /app/data
+      sizeGB: 1

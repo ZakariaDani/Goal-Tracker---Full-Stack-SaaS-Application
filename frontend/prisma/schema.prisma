@@ -1,0 +1,130 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  schemas  = ["deposit_schema"]
+}
+
+// User Model
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String?  // Optional for OAuth users
+  firstName String?
+  lastName  String?
+  name      String?  // Full name for OAuth
+  image     String?  // Profile image URL from OAuth
+  role      String   @default("user") // "user" or "admin"
+  emailVerified Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relations
+  goals     Goal[]
+  sessions  Session[]
+  accounts  Account[]
+  
+  @@map("users")
+  @@schema("deposit_schema")
+}
+
+// Session Model for better-auth
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  expiresAt DateTime
+  token     String   @unique
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("sessions")
+  @@index([userId])
+  @@schema("deposit_schema")
+}
+
+// Account Model for OAuth providers
+model Account {
+  id                String   @id @default(uuid())
+  userId            String
+  accountId         String   // Provider's user ID
+  providerId        String   // "google", "facebook", etc.
+  accessToken       String?
+  refreshToken      String?
+  idToken           String?
+  accessTokenExpiresAt DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope             String?
+  password          String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([providerId, accountId])
+  @@map("accounts")
+  @@index([userId])
+  @@schema("deposit_schema")
+}
+
+// Verification Model for email verification, password reset, etc.
+model Verification {
+  id         String   @id @default(uuid())
+  identifier String   // email or phone
+  value      String   // verification code
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  
+  @@unique([identifier, value])
+  @@map("verifications")
+  @@schema("deposit_schema")
+}
+
+// Goal Model
+model Goal {
+  id           String    @id @default(uuid())
+  name         String
+  targetAmount Float
+  description  String?
+  category     String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  
+  // Foreign Keys
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Relations
+  deposits     Deposit[]
+  
+  @@map("goals")
+  @@index([userId])
+  @@schema("deposit_schema")
+}
+
+// Deposit Model
+model Deposit {
+  id        String   @id @default(uuid())
+  amount    Float
+  date      DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Foreign Key
+  goalId    String
+  goal      Goal     @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  
+  @@map("deposits")
+  @@index([goalId])
+  @@schema("deposit_schema")
+}

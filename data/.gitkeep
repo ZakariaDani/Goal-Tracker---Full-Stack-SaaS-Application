@@ -1,0 +1,3 @@
+# This directory is used for file-based storage in development
+# In Docker, this is mounted as a volume
+

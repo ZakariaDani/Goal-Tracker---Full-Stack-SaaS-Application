@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: light-dark(#ffffff, #09090b);
+  --color-foreground: light-dark(#09090b, #fafafa);
+  --color-card: light-dark(#ffffff, #09090b);
+  --color-card-foreground: light-dark(#09090b, #fafafa);
+  --color-popover: light-dark(#ffffff, #09090b);
+  --color-popover-foreground: light-dark(#09090b, #fafafa);
+  --color-primary: light-dark(#18181b, #fafafa);
+  --color-primary-foreground: light-dark(#fafafa, #18181b);
+  --color-secondary: light-dark(#f4f4f5, #27272a);
+  --color-secondary-foreground: light-dark(#18181b, #fafafa);
+  --color-muted: light-dark(#f4f4f5, #27272a);
+  --color-muted-foreground: light-dark(#71717a, #a1a1aa);
+  --color-accent: light-dark(#f4f4f5, #27272a);
+  --color-accent-foreground: light-dark(#18181b, #fafafa);
+  --color-destructive: light-dark(#ef4444, #7f1d1d);
+  --color-destructive-foreground: light-dark(#fafafa, #fafafa);
+  --color-border: light-dark(#e4e4e7, #27272a);
+  --color-input: light-dark(#e4e4e7, #27272a);
+  --color-ring: light-dark(#18181b, #d4d4d8);
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.4s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.3s ease-out;
+}
+
+/* Stagger animation delays */
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+
+.stagger-4 {
+  animation-delay: 0.4s;
+}
